@@ -1,1 +1,24 @@
+.certifications {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
 
+.certifications span {
+    padding: 8px 14px;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 999px;
+    background: rgba(34, 211, 238, 0.06);
+    color: #b9eaf3;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.3s ease;
+}
+
+.certifications span:hover {
+    border-color: #22d3ee;
+    color: #22d3ee;
+    transform: translateY(-2px);
+}
