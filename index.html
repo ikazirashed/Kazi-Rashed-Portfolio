@@ -1,2412 +1,515 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="Kazi Rashed - Core Network Engineer specializing in BGP, OSPF, MPLS, EVPN-VXLAN, Juniper, Linux and ISP Core Network Operations.">
-
-    <meta name="keywords"
-          content="Kazi Rashed, Core Network Engineer, Network Engineer, BGP, OSPF, MPLS, EVPN, VXLAN, Juniper, Linux, ISP">
-
-    <meta name="author" content="Kazi Rashed">
-
-<h1>
-Kazi <span>Rashed Al Islam</span>
-</h1>
-
-<h2>Deputy Manager, Core Network</h2>
-
-<div class="certifications">
-    <span>RHCSA</span>
-    <span>CCNA</span>
-    <span>CCCA</span>
-    <span>JNCIP-SP</span>
-    <span>JNCIS-SP</span>
-    <span>JNCIAx3</span>
-    <span>MTCNA</span>
-</div>
-
-    <style>
-
-        /* =========================================================
-           GLOBAL
-        ========================================================= */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #05080d;
-            --bg-secondary: #080d14;
-            --card: rgba(13, 20, 30, 0.75);
-
-            --text: #f1f5f9;
-            --text-secondary: #94a3b8;
-
-            --primary: #22d3ee;
-            --primary-dark: #0891b2;
-
-            --border: rgba(148, 163, 184, 0.14);
-
-            --success: #22c55e;
-
-            --max-width: 1200px;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
-
-        body {
-            font-family:
-                Inter,
-                "Segoe UI",
-                Roboto,
-                Arial,
-                sans-serif;
-
-            background:
-                radial-gradient(
-                    circle at 15% 15%,
-                    rgba(34, 211, 238, 0.07),
-                    transparent 30%
-                ),
-                radial-gradient(
-                    circle at 85% 25%,
-                    rgba(14, 165, 233, 0.06),
-                    transparent 30%
-                ),
-                var(--bg);
-
-            color: var(--text);
-
-            line-height: 1.7;
-
-            overflow-x: hidden;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        .container {
-            width: min(92%, var(--max-width));
-            margin: auto;
-        }
-
-        section {
-            padding: 100px 0;
-        }
-
-
-        /* =========================================================
-           BACKGROUND GRID
-        ========================================================= */
-
-        body::before {
-            content: "";
-
-            position: fixed;
-            inset: 0;
-
-            background-image:
-                linear-gradient(
-                    rgba(34, 211, 238, 0.025) 1px,
-                    transparent 1px
-                ),
-                linear-gradient(
-                    90deg,
-                    rgba(34, 211, 238, 0.025) 1px,
-                    transparent 1px
-                );
-
-            background-size: 50px 50px;
-
-            pointer-events: none;
-
-            z-index: -2;
-        }
-
-
-        /* =========================================================
-           NAVBAR
-        ========================================================= */
-
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-
-            z-index: 1000;
-
-            background: rgba(5, 8, 13, 0.82);
-
-            backdrop-filter: blur(14px);
-
-            border-bottom: 1px solid var(--border);
-        }
-
-        nav {
-            min-height: 72px;
-
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
-
-        .logo span {
-            color: var(--primary);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-
-            font-size: 0.9rem;
-
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
-        .menu-btn {
-            display: none;
-
-            border: 1px solid var(--border);
-
-            background: transparent;
-
-            color: var(--text);
-
-            font-size: 1.4rem;
-
-            padding: 6px 10px;
-
-            border-radius: 8px;
-
-            cursor: pointer;
-        }
-
-
-        /* =========================================================
-           HERO
-        ========================================================= */
-
-        #home {
-            min-height: 100vh;
-
-            display: flex;
-            align-items: center;
-
-            padding-top: 120px;
-
-            position: relative;
-        }
-
-        .hero {
-            display: grid;
-
-            grid-template-columns: 1.1fr 0.9fr;
-
-            gap: 70px;
-
-            align-items: center;
-        }
-
-        .terminal-label {
-            display: inline-flex;
-
-            align-items: center;
-
-            gap: 8px;
-
-            padding: 7px 12px;
-
-            border: 1px solid rgba(34, 211, 238, 0.2);
-
-            background: rgba(34, 211, 238, 0.05);
-
-            border-radius: 999px;
-
-            color: var(--primary);
-
-            font-family: monospace;
-
-            font-size: 0.82rem;
-
-            margin-bottom: 20px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-
-            background: var(--success);
-
-            border-radius: 50%;
-
-            box-shadow: 0 0 12px var(--success);
-
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                opacity: 1;
-            }
-
-            50% {
-                opacity: 0.4;
-            }
-        }
-
-        .hero h1 {
-            font-size: clamp(3rem, 7vw, 5.5rem);
-
-            line-height: 1.05;
-
-            letter-spacing: -4px;
-
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            color: var(--primary);
-
-            text-shadow:
-                0 0 30px rgba(34, 211, 238, 0.18);
-        }
-
-        .hero h2 {
-            font-size: clamp(1.25rem, 3vw, 1.8rem);
-
-            font-weight: 500;
-
-            color: var(--text-secondary);
-
-            margin-bottom: 25px;
-        }
-
-        .hero-description {
-            color: var(--text-secondary);
-
-            max-width: 650px;
-
-            font-size: 1.05rem;
-
-            margin-bottom: 30px;
-        }
-
-        .hero-buttons {
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 14px;
-        }
-
-        .btn {
-            display: inline-flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            gap: 8px;
-
-            padding: 12px 20px;
-
-            border-radius: 8px;
-
-            font-weight: 700;
-
-            font-size: 0.9rem;
-
-            transition: 0.3s;
-
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: var(--primary);
-
-            color: #041014;
-
-            box-shadow:
-                0 0 25px rgba(34, 211, 238, 0.12);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-
-            box-shadow:
-                0 10px 35px rgba(34, 211, 238, 0.2);
-        }
-
-        .btn-outline {
-            border: 1px solid var(--border);
-
-            color: var(--text);
-
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        .btn-outline:hover {
-            border-color: var(--primary);
-
-            color: var(--primary);
-
-            transform: translateY(-3px);
-        }
-
-
-        /* =========================================================
-           NETWORK DIAGRAM
-        ========================================================= */
-
-        .network-visual {
-            position: relative;
-
-            min-height: 400px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-        }
-
-        .network-box {
-            width: 350px;
-            height: 350px;
-
-            border: 1px solid rgba(34, 211, 238, 0.15);
-
-            border-radius: 50%;
-
-            position: relative;
-
-            box-shadow:
-                inset 0 0 80px rgba(34, 211, 238, 0.025),
-                0 0 80px rgba(34, 211, 238, 0.03);
-        }
-
-        .network-box::before,
-        .network-box::after {
-            content: "";
-
-            position: absolute;
-
-            border: 1px solid rgba(34, 211, 238, 0.08);
-
-            border-radius: 50%;
-
-            inset: 35px;
-        }
-
-        .network-box::after {
-            inset: 80px;
-        }
-
-        .node {
-            position: absolute;
-
-            width: 64px;
-            height: 64px;
-
-            border: 1px solid rgba(34, 211, 238, 0.5);
-
-            background: #09121b;
-
-            border-radius: 14px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            color: var(--primary);
-
-            font-size: 0.75rem;
-
-            font-family: monospace;
-
-            font-weight: bold;
-
-            box-shadow:
-                0 0 25px rgba(34, 211, 238, 0.08);
-        }
-
-        .node-center {
-            left: 50%;
-            top: 50%;
-
-            transform: translate(-50%, -50%);
-
-            width: 90px;
-            height: 90px;
-
-            border-radius: 50%;
-
-            background: #0a1721;
-
-            border-color: var(--primary);
-
-            box-shadow:
-                0 0 35px rgba(34, 211, 238, 0.15);
-        }
-
-        .node-1 {
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .node-2 {
-            right: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .node-3 {
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        .node-4 {
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-
-        .connection {
-            position: absolute;
-
-            height: 1px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    transparent,
-                    rgba(34, 211, 238, 0.5),
-                    transparent
-                );
-
-            transform-origin: left center;
-
-            animation: dataFlow 2.5s linear infinite;
-        }
-
-        .connection-1 {
-            width: 130px;
-
-            left: 110px;
-            top: 100px;
-
-            transform: rotate(-50deg);
-        }
-
-        .connection-2 {
-            width: 130px;
-
-            left: 185px;
-            top: 115px;
-
-            transform: rotate(48deg);
-        }
-
-        .connection-3 {
-            width: 130px;
-
-            left: 185px;
-            top: 235px;
-
-            transform: rotate(-48deg);
-        }
-
-        .connection-4 {
-            width: 130px;
-
-            left: 110px;
-            top: 235px;
-
-            transform: rotate(50deg);
-        }
-
-        @keyframes dataFlow {
-            0% {
-                opacity: 0.15;
-            }
-
-            50% {
-                opacity: 1;
-            }
-
-            100% {
-                opacity: 0.15;
-            }
-        }
-
-
-        /* =========================================================
-           SECTION HEADER
-        ========================================================= */
-
-        .section-header {
-            margin-bottom: 55px;
-        }
-
-        .section-label {
-            color: var(--primary);
-
-            font-family: monospace;
-
-            font-size: 0.8rem;
-
-            letter-spacing: 2px;
-
-            text-transform: uppercase;
-
-            margin-bottom: 10px;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 4vw, 3rem);
-
-            letter-spacing: -1.5px;
-
-            margin-bottom: 12px;
-        }
-
-        .section-description {
-            color: var(--text-secondary);
-
-            max-width: 700px;
-        }
-
-
-        /* =========================================================
-           ABOUT
-        ========================================================= */
-
-        .about-grid {
-            display: grid;
-
-            grid-template-columns: 1fr 1fr;
-
-            gap: 30px;
-        }
-
-        .glass-card {
-            background: var(--card);
-
-            border: 1px solid var(--border);
-
-            border-radius: 16px;
-
-            padding: 30px;
-
-            backdrop-filter: blur(10px);
-
-            transition: 0.35s;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-5px);
-
-            border-color:
-                rgba(34, 211, 238, 0.25);
-
-            box-shadow:
-                0 15px 45px rgba(0, 0, 0, 0.2);
-        }
-
-        .glass-card h3 {
-            margin-bottom: 15px;
-
-            font-size: 1.25rem;
-        }
-
-        .glass-card p {
-            color: var(--text-secondary);
-        }
-
-        .about-list {
-            list-style: none;
-
-            margin-top: 20px;
-        }
-
-        .about-list li {
-            padding: 8px 0;
-
-            color: var(--text-secondary);
-
-            border-bottom: 1px solid var(--border);
-        }
-
-        .about-list li:last-child {
-            border-bottom: 0;
-        }
-
-        .about-list strong {
-            color: var(--text);
-        }
-
-
-        /* =========================================================
-           SKILLS
-        ========================================================= */
-
-        .skills-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(4, 1fr);
-
-            gap: 18px;
-        }
-
-        .skill-card {
-            padding: 25px;
-
-            background: var(--card);
-
-            border: 1px solid var(--border);
-
-            border-radius: 14px;
-
-            transition: 0.3s;
-        }
-
-        .skill-card:hover {
-            border-color:
-                rgba(34, 211, 238, 0.3);
-
-            transform: translateY(-4px);
-        }
-
-        .skill-icon {
-            font-size: 1.7rem;
-
-            margin-bottom: 12px;
-        }
-
-        .skill-card h3 {
-            font-size: 1rem;
-
-            margin-bottom: 8px;
-        }
-
-        .skill-card p {
-            font-size: 0.85rem;
-
-            color: var(--text-secondary);
-        }
-
-
-        /* =========================================================
-           TECHNOLOGY TAGS
-        ========================================================= */
-
-        .tech-wrapper {
-            margin-top: 50px;
-
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 10px;
-        }
-
-        .tech-tag {
-            padding: 8px 13px;
-
-            border-radius: 7px;
-
-            background: rgba(34, 211, 238, 0.05);
-
-            border: 1px solid rgba(34, 211, 238, 0.12);
-
-            color: #bae6fd;
-
-            font-family: monospace;
-
-            font-size: 0.82rem;
-
-            transition: 0.3s;
-        }
-
-        .tech-tag:hover {
-            background: rgba(34, 211, 238, 0.1);
-
-            border-color: rgba(34, 211, 238, 0.3);
-        }
-
-
-        /* =========================================================
-           EXPERIENCE
-        ========================================================= */
-
-        .timeline {
-            position: relative;
-
-            max-width: 900px;
-        }
-
-        .timeline::before {
-            content: "";
-
-            position: absolute;
-
-            left: 9px;
-            top: 0;
-            bottom: 0;
-
-            width: 1px;
-
-            background:
-                linear-gradient(
-                    var(--primary),
-                    transparent
-                );
-        }
-
-        .timeline-item {
-            position: relative;
-
-            padding-left: 45px;
-
-            margin-bottom: 50px;
-        }
-
-        .timeline-dot {
-            position: absolute;
-
-            left: 0;
-            top: 5px;
-
-            width: 19px;
-            height: 19px;
-
-            border-radius: 50%;
-
-            background: var(--bg);
-
-            border: 3px solid var(--primary);
-
-            box-shadow:
-                0 0 15px rgba(34, 211, 238, 0.3);
-        }
-
-        .timeline-date {
-            color: var(--primary);
-
-            font-family: monospace;
-
-            font-size: 0.8rem;
-
-            margin-bottom: 6px;
-        }
-
-        .timeline-item h3 {
-            font-size: 1.3rem;
-
-            margin-bottom: 4px;
-        }
-
-        .company {
-            color: var(--text-secondary);
-
-            margin-bottom: 14px;
-        }
-
-        .timeline-item ul {
-            padding-left: 20px;
-
-            color: var(--text-secondary);
-        }
-
-        .timeline-item li {
-            margin-bottom: 7px;
-        }
-
-
-        /* =========================================================
-           PROJECTS
-        ========================================================= */
-
-        .projects-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 22px;
-        }
-
-        .project-card {
-            display: flex;
-
-            flex-direction: column;
-
-            background: var(--card);
-
-            border: 1px solid var(--border);
-
-            border-radius: 16px;
-
-            overflow: hidden;
-
-            transition: 0.35s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-7px);
-
-            border-color:
-                rgba(34, 211, 238, 0.3);
-
-            box-shadow:
-                0 20px 50px rgba(0, 0, 0, 0.25);
-        }
-
-        .project-top {
-            padding: 22px;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(34, 211, 238, 0.07),
-                    transparent
-                );
-
-            border-bottom: 1px solid var(--border);
-        }
-
-        .project-number {
-            color: var(--primary);
-
-            font-family: monospace;
-
-            font-size: 0.75rem;
-
-            margin-bottom: 12px;
-        }
-
-        .project-top h3 {
-            font-size: 1.15rem;
-        }
-
-        .project-body {
-            padding: 22px;
-
-            flex: 1;
-        }
-
-        .project-body p {
-            color: var(--text-secondary);
-
-            font-size: 0.9rem;
-
-            margin-bottom: 20px;
-        }
-
-        .project-tags {
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 7px;
-        }
-
-        .project-tags span {
-            font-family: monospace;
-
-            font-size: 0.72rem;
-
-            padding: 5px 8px;
-
-            background: rgba(255, 255, 255, 0.04);
-
-            border-radius: 5px;
-
-            color: #cbd5e1;
-        }
-
-
-        /* =========================================================
-           CERTIFICATION
-        ========================================================= */
-
-        .certification {
-            display: grid;
-
-            grid-template-columns: 0.8fr 1.2fr;
-
-            gap: 40px;
-
-            align-items: center;
-        }
-
-        .certificate-badge {
-            min-height: 260px;
-
-            display: flex;
-
-            flex-direction: column;
-
-            align-items: center;
-
-            justify-content: center;
-
-            text-align: center;
-
-            border-radius: 20px;
-
-            background:
-                radial-gradient(
-                    circle,
-                    rgba(34, 211, 238, 0.1),
-                    transparent 65%
-                );
-
-            border: 1px solid rgba(34, 211, 238, 0.2);
-        }
-
-        .certificate-icon {
-            font-size: 4rem;
-
-            margin-bottom: 15px;
-        }
-
-        .certificate-badge h3 {
-            color: var(--primary);
-        }
-
-        .certificate-content h3 {
-            font-size: 1.7rem;
-
-            margin-bottom: 12px;
-        }
-
-        .certificate-content p {
-            color: var(--text-secondary);
-
-            margin-bottom: 20px;
-        }
-
-
-        /* =========================================================
-           CONTACT
-        ========================================================= */
-
-        .contact-box {
-            text-align: center;
-
-            padding: 65px 30px;
-
-            border: 1px solid rgba(34, 211, 238, 0.18);
-
-            border-radius: 22px;
-
-            background:
-                radial-gradient(
-                    circle at center,
-                    rgba(34, 211, 238, 0.07),
-                    transparent 60%
-                );
-        }
-
-        .contact-box h2 {
-            font-size: clamp(2rem, 5vw, 3.2rem);
-
-            margin-bottom: 15px;
-        }
-
-        .contact-box p {
-            color: var(--text-secondary);
-
-            max-width: 650px;
-
-            margin: 0 auto 30px;
-        }
-
-        .contact-links {
-            display: flex;
-
-            justify-content: center;
-
-            flex-wrap: wrap;
-
-            gap: 12px;
-        }
-
-
-        /* =========================================================
-           FOOTER
-        ========================================================= */
-
-        footer {
-            border-top: 1px solid var(--border);
-
-            padding: 28px 0;
-
-            color: var(--text-secondary);
-
-            font-size: 0.82rem;
-        }
-
-        .footer-content {
-            display: flex;
-
-            justify-content: space-between;
-
-            gap: 20px;
-
-            flex-wrap: wrap;
-        }
-
-        .footer-highlight {
-            color: var(--primary);
-        }
-
-
-        /* =========================================================
-           SCROLL ANIMATION
-        ========================================================= */
-
-        .reveal {
-            opacity: 0;
-
-            transform: translateY(25px);
-
-            transition:
-                opacity 0.8s ease,
-                transform 0.8s ease;
-        }
-
-        .reveal.active {
-            opacity: 1;
-
-            transform: translateY(0);
-        }
-
-
-        /* =========================================================
-           RESPONSIVE
-        ========================================================= */
-
-        @media (max-width: 1000px) {
-
-            .hero {
-                grid-template-columns: 1fr;
-
-                text-align: center;
-            }
-
-            .hero-description {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-buttons {
-                justify-content: center;
-            }
-
-            .network-visual {
-                min-height: 350px;
-            }
-
-            .skills-grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-            .projects-grid {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-            .certification {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 700px) {
-
-            section {
-                padding: 75px 0;
-            }
-
-            .nav-links {
-                position: absolute;
-
-                top: 72px;
-                left: 0;
-
-                width: 100%;
-
-                padding: 20px;
-
-                flex-direction: column;
-
-                gap: 15px;
-
-                background: rgba(5, 8, 13, 0.97);
-
-                border-bottom: 1px solid var(--border);
-
-                display: none;
-            }
-
-            .nav-links.show {
-                display: flex;
-            }
-
-            .menu-btn {
-                display: block;
-            }
-
-            .hero h1 {
-                letter-spacing: -2px;
-            }
-
-            .about-grid,
-            .skills-grid,
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .network-box {
-                width: 290px;
-                height: 290px;
-            }
-
-            .node {
-                width: 55px;
-                height: 55px;
-                font-size: 0.65rem;
-            }
-
-            .node-center {
-                width: 75px;
-                height: 75px;
-            }
-
-            .connection {
-                width: 105px;
-            }
-
-            .connection-1 {
-                left: 90px;
-                top: 85px;
-            }
-
-            .connection-2 {
-                left: 155px;
-                top: 100px;
-            }
-
-            .connection-3 {
-                left: 155px;
-                top: 190px;
-            }
-
-            .connection-4 {
-                left: 90px;
-                top: 190px;
-            }
-
-            .footer-content {
-                justify-content: center;
-
-                text-align: center;
-            }
-        }
-
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kazi Rashed Al Islam — Deputy Manager, Core Network. ISP/IIG core networking, BGP, OSPF, MPLS, EVPN/VXLAN, traffic engineering and network operations.">
+  <meta name="author" content="Kazi Rashed Al Islam">
+  <title>Kazi Rashed Al Islam | Deputy Manager, Core Network</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
-
 <body>
+  <div class="progress-bar" id="progressBar"></div>
 
+  <header class="site-header" id="header">
+    <nav class="nav container">
+      <a class="brand" href="#home" aria-label="Kazi Rashed home">
+        <span class="brand-mark">KR</span>
+        <span>Kazi.Rashed</span>
+      </a>
 
-<!-- =========================================================
-     NAVIGATION
-========================================================= -->
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
 
-<header>
+      <div class="nav-links" id="navLinks">
+        <a class="active" href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
 
-    <div class="container">
+  <main>
+    <!-- HERO -->
+    <section class="hero section" id="home">
+      <div class="hero-grid container">
+        <div class="hero-copy reveal">
+          <div class="availability"><span class="pulse-dot"></span> Core Network Professional</div>
 
-        <nav>
+          <p class="eyebrow">ISP / IIG CORE NETWORKING</p>
+          <h1>Kazi <span>Rashed Al Islam</span></h1>
+          <h2>Deputy Manager, Core Network</h2>
 
-            <a href="#home" class="logo">
-                Kazi<span>.</span>Rashed
-            </a>
+          <div class="cert-strip" aria-label="Certifications">
+            <span>RHCSA</span>
+            <span>CCNA</span>
+            <span>CCCA</span>
+            <span>JNCIP-SP</span>
+            <span>JNCIS-SP</span>
+            <span>JNCIA×3</span>
+            <span>MTCNA</span>
+          </div>
 
-            <button class="menu-btn" id="menuBtn">
-                ☰
-            </button>
+          <p class="hero-text">
+            Network &amp; Systems professional with 7+ years of experience across Juniper and MikroTik
+            routing, multi-vendor switching, ISP/IIG backbone operations, BGP/OSPF, traffic engineering,
+            capacity planning and advanced troubleshooting.
+          </p>
 
-            <ul class="nav-links" id="navLinks">
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience">Explore My Work <span>→</span></a>
+            <a class="btn btn-secondary" href="#contact">Contact Me <span>↗</span></a>
+          </div>
 
-                <li>
-                    <a href="#home">Home</a>
-                </li>
-
-                <li>
-                    <a href="#about">About</a>
-                </li>
-
-                <li>
-                    <a href="#skills">Skills</a>
-                </li>
-
-                <li>
-                    <a href="#experience">Experience</a>
-                </li>
-
-                <li>
-                    <a href="#projects">Projects</a>
-                </li>
-
-                <li>
-                    <a href="#certifications">Certifications</a>
-                </li>
-
-                <li>
-                    <a href="#contact">Contact</a>
-                </li>
-
-            </ul>
-
-        </nav>
-
-    </div>
-
-</header>
-
-
-
-<!-- =========================================================
-     HERO
-========================================================= -->
-
-<section id="home">
-
-    <div class="container">
-
-        <div class="hero">
-
-            <div class="hero-content reveal">
-
-                <div class="terminal-label">
-
-                    <span class="status-dot"></span>
-
-                    core-network@online
-
-                </div>
-
-
-                <h1>
-                    Kazi <span>Rashed</span>
-                </h1>
-
-
-                <h2>
-                    Core Network Engineer
-                </h2>
-
-
-                <p class="hero-description">
-
-                    Network & Systems professional specializing in
-                    ISP core networking, IP routing, BGP,
-                    MPLS, EVPN/VXLAN, peering, CDN traffic engineering
-                    and network troubleshooting.
-
-                </p>
-
-
-                <div class="hero-buttons">
-
-                    <a
-                        href="#projects"
-                        class="btn btn-primary"
-                    >
-                        Explore My Work →
-                    </a>
-
-
-                    <a
-                        href="assets/cv.pdf"
-                        class="btn btn-outline"
-                        download
-                    >
-                        Download CV ↓
-                    </a>
-
-                </div>
-
-            </div>
-
-
-
-            <!-- NETWORK VISUAL -->
-
-            <div class="network-visual reveal">
-
-                <div class="network-box">
-
-                    <div class="connection connection-1"></div>
-                    <div class="connection connection-2"></div>
-                    <div class="connection connection-3"></div>
-                    <div class="connection connection-4"></div>
-
-
-                    <div class="node node-1">
-                        BGP
-                    </div>
-
-                    <div class="node node-2">
-                        MPLS
-                    </div>
-
-                    <div class="node node-3">
-                        EVPN
-                    </div>
-
-                    <div class="node node-4">
-                        OSPF
-                    </div>
-
-                    <div class="node node-center">
-                        CORE
-                    </div>
-
-                </div>
-
-            </div>
-
+          <div class="hero-meta">
+            <div><strong>7+</strong><span>Years Experience</span></div>
+            <div><strong>MX</strong><span>Core Routing</span></div>
+            <div><strong>ISP</strong><span>Backbone Focus</span></div>
+          </div>
         </div>
 
-    </div>
+        <div class="network-visual reveal" aria-label="Animated core network visualization">
+          <div class="network-orbit orbit-1"></div>
+          <div class="network-orbit orbit-2"></div>
+          <div class="network-orbit orbit-3"></div>
+          <div class="network-lines"></div>
 
-</section>
+          <div class="core-node">
+            <span>CORE</span>
+            <small>IP / MPLS</small>
+          </div>
 
+          <div class="tech-node node-bgp"><b>BGP</b><small>PEERING</small></div>
+          <div class="tech-node node-ospf"><b>OSPF</b><small>IGP</small></div>
+          <div class="tech-node node-mpls"><b>MPLS</b><small>VPN</small></div>
+          <div class="tech-node node-evpn"><b>EVPN</b><small>VXLAN</small></div>
 
-
-<!-- =========================================================
-     ABOUT
-========================================================= -->
-
-<section id="about">
-
-    <div class="container">
-
-        <div class="section-header reveal">
-
-            <div class="section-label">
-                01 / About Me
-            </div>
-
-            <h2 class="section-title">
-                Building Reliable Networks.
-            </h2>
-
-            <p class="section-description">
-
-                Passionate about designing, operating and
-                troubleshooting high-performance IP networks.
-
-            </p>
-
+          <div class="packet packet-1"></div>
+          <div class="packet packet-2"></div>
+          <div class="packet packet-3"></div>
+          <div class="visual-label label-top">UPSTREAM</div>
+          <div class="visual-label label-bottom">BACKBONE</div>
         </div>
+      </div>
+    </section>
 
+    <!-- ABOUT -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">01 / PROFILE</span>
+          <h2>About <span>Me</span></h2>
+          <p>A network professional focused on resilient, scalable and optimized ISP infrastructure.</p>
+        </div>
 
         <div class="about-grid">
-
-
-            <div class="glass-card reveal">
-
-                <h3>
-                    Professional Profile
-                </h3>
-
-                <p>
-
-                    I am a Core Network Engineer with hands-on
-                    experience in ISP and telecom network operations,
-                    focusing on routing, backbone infrastructure,
-                    peering, CDN traffic engineering and network
-                    troubleshooting.
-
-                </p>
-
-                <p style="margin-top: 15px;">
-
-                    My technical interests include BGP, OSPF,
-                    MPLS, EVPN/VXLAN, Juniper networking,
-                    Linux system administration and network
-                    performance optimization.
-
-                </p>
-
-            </div>
-
-
-            <div class="glass-card reveal">
-
-                <h3>
-                    Network Focus
-                </h3>
-
-                <ul class="about-list">
-
-                    <li>
-                        <strong>Role:</strong>
-                        Core Network Engineer
-                    </li>
-
-                    <li>
-                        <strong>Domain:</strong>
-                        ISP / Telecom / IP Networking
-                    </li>
-
-                    <li>
-                        <strong>Routing:</strong>
-                        BGP / OSPF / MPLS
-                    </li>
-
-                    <li>
-                        <strong>Data Center:</strong>
-                        EVPN / VXLAN
-                    </li>
-
-                    <li>
-                        <strong>Platform:</strong>
-                        Juniper / Linux
-                    </li>
-
-                    <li>
-                        <strong>Monitoring:</strong>
-                        PRTG / SmokePing
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     SKILLS
-========================================================= -->
-
-<section id="skills">
-
-    <div class="container">
-
-        <div class="section-header reveal">
-
-            <div class="section-label">
-                02 / Technical Expertise
-            </div>
-
-            <h2 class="section-title">
-                My Technical Stack
-            </h2>
-
-            <p class="section-description">
-
-                Technologies and networking concepts I work with
-                across core infrastructure and system administration.
-
+          <div class="about-card glass reveal">
+            <div class="card-icon">◈</div>
+            <h3>Core Network Engineering</h3>
+            <p>
+              Experienced in planning, designing, maintaining and integrating Layer 2 and Core IP
+              networks for ISP/IIG backbone environments, including Juniper MX Series platforms.
             </p>
+          </div>
 
-        </div>
-
-
-        <div class="skills-grid">
-
-
-            <div class="skill-card reveal">
-
-                <div class="skill-icon">
-                    🌐
-                </div>
-
-                <h3>
-                    Routing & Protocols
-                </h3>
-
-                <p>
-                    BGP, OSPF, MPLS, L2VPN, L3VPN,
-                    VPLS, PIM-SM and Anycast RP.
-                </p>
-
-            </div>
-
-
-            <div class="skill-card reveal">
-
-                <div class="skill-icon">
-                    🔀
-                </div>
-
-                <h3>
-                    Data Center Networking
-                </h3>
-
-                <p>
-                    EVPN, VXLAN, BGP EVPN,
-                    VLAN, LACP and switching.
-                </p>
-
-            </div>
-
-
-            <div class="skill-card reveal">
-
-                <div class="skill-icon">
-                    📡
-                </div>
-
-                <h3>
-                    ISP & Peering
-                </h3>
-
-                <p>
-                    IP backbone, PNI, CDN,
-                    traffic engineering and peering.
-                </p>
-
-            </div>
-
-
-            <div class="skill-card reveal">
-
-                <div class="skill-icon">
-                    🖥️
-                </div>
-
-                <h3>
-                    Systems
-                </h3>
-
-                <p>
-                    Linux, RHEL, VMware ESXi,
-                    LVM, NFS and system administration.
-                </p>
-
-            </div>
-
-
-        </div>
-
-
-        <!-- TECHNOLOGY TAGS -->
-
-        <div class="tech-wrapper reveal">
-
-            <span class="tech-tag">BGP</span>
-            <span class="tech-tag">OSPF</span>
-            <span class="tech-tag">MPLS</span>
-            <span class="tech-tag">L2VPN</span>
-            <span class="tech-tag">L3VPN</span>
-            <span class="tech-tag">VPLS</span>
-            <span class="tech-tag">EVPN</span>
-            <span class="tech-tag">VXLAN</span>
-            <span class="tech-tag">PIM-SM</span>
-            <span class="tech-tag">Anycast RP</span>
-            <span class="tech-tag">Juniper QFX</span>
-            <span class="tech-tag">Junos</span>
-            <span class="tech-tag">MikroTik</span>
-            <span class="tech-tag">Linux</span>
-            <span class="tech-tag">RHEL</span>
-            <span class="tech-tag">VMware ESXi</span>
-            <span class="tech-tag">PRTG</span>
-            <span class="tech-tag">SmokePing</span>
-            <span class="tech-tag">Wireshark</span>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     EXPERIENCE
-========================================================= -->
-
-<section id="experience">
-
-    <div class="container">
-
-        <div class="section-header reveal">
-
-            <div class="section-label">
-                03 / Experience
-            </div>
-
-            <h2 class="section-title">
-                Professional Journey
-            </h2>
-
-            <p class="section-description">
-
-                Experience in network operations,
-                infrastructure and technical support.
-
+          <div class="about-card glass reveal">
+            <div class="card-icon">↗</div>
+            <h3>Traffic Engineering</h3>
+            <p>
+              Hands-on experience with upstream management, traffic shaping, load balancing,
+              preferred routing, capacity planning and network optimization.
             </p>
+          </div>
 
+          <div class="about-card glass reveal">
+            <div class="card-icon">⌁</div>
+            <h3>Operations &amp; Troubleshooting</h3>
+            <p>
+              Strong background in backbone troubleshooting, routing/switching health checks,
+              manual rerouting, remote support and multi-vendor network operations.
+            </p>
+          </div>
         </div>
+      </div>
+    </section>
 
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">02 / CAREER</span>
+          <h2>Professional <span>Experience</span></h2>
+          <p>Progressive experience across NOC, backbone operations and core network management.</p>
+        </div>
 
         <div class="timeline">
-
-
-            <div class="timeline-item reveal">
-
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-date">
-                    CURRENT ROLE
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">NOV 2025 — PRESENT</div>
+            <div class="timeline-card glass">
+              <div class="role-top">
+                <div>
+                  <h3>Deputy Manager, Core Network</h3>
+                  <p class="company">Startrek Telecom Ltd.</p>
                 </div>
-
-                <h3>
-                    Assistant Manager / Core Network Engineer
-                </h3>
-
-                <div class="company">
-                    Startrek Telecom Ltd.
-                </div>
-
-                <ul>
-
-                    <li>
-                        Operate and troubleshoot ISP core
-                        network infrastructure.
-                    </li>
-
-                    <li>
-                        Manage BGP routing, traffic engineering
-                        and route optimization.
-                    </li>
-
-                    <li>
-                        Troubleshoot MPLS, L2VPN/L3VPN and
-                        backbone connectivity.
-                    </li>
-
-                    <li>
-                        Monitor CDN and peering traffic and
-                        investigate abnormal traffic patterns.
-                    </li>
-
-                    <li>
-                        Perform network performance analysis
-                        using monitoring platforms.
-                    </li>
-
-                    <li>
-                        Coordinate with upstream, CDN and
-                        peering providers for service issues.
-                    </li>
-
-                </ul>
-
+                <span class="role-tag">CURRENT</span>
+              </div>
+              <ul>
+                <li>Plan, design, maintain and integrate Layer 2 and Core IP networks for IIG and ISP backbone environments using Juniper MX Series.</li>
+                <li>Lead IPLC and ITC circuit planning and implementation while coordinating with providers.</li>
+                <li>Drive network capacity planning, optimization and traffic engineering.</li>
+                <li>Manage upstreams, traffic shaping, load balancing and preferred routing.</li>
+                <li>Support IP transit solutions and monitor routing, switching and network health.</li>
+              </ul>
             </div>
+          </article>
 
-
-            <div class="timeline-item reveal">
-
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-date">
-                    NETWORK OPERATIONS
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">JUN 2023 — OCT 2025</div>
+            <div class="timeline-card glass">
+              <div class="role-top">
+                <div>
+                  <h3>Assistant Manager, Core Network</h3>
+                  <p class="company">Startrek Telecom Ltd.</p>
                 </div>
-
-                <h3>
-                    Network & Systems Engineering
-                </h3>
-
-                <div class="company">
-                    ISP / Telecom Network Environment
-                </div>
-
-                <ul>
-
-                    <li>
-                        Worked with Juniper and MikroTik
-                        network infrastructure.
-                    </li>
-
-                    <li>
-                        Performed customer and last-mile
-                        troubleshooting.
-                    </li>
-
-                    <li>
-                        Investigated packet loss, latency,
-                        routing and connectivity issues.
-                    </li>
-
-                    <li>
-                        Worked with network monitoring,
-                        remote troubleshooting and escalation handling.
-                    </li>
-
-                </ul>
-
+              </div>
+              <ul>
+                <li>Worked across core, distribution and access network environments supporting ISP backbone operations.</li>
+                <li>Handled routing, switching, traffic engineering and network performance troubleshooting.</li>
+                <li>Supported upstream and preferred-routing operations and network optimization.</li>
+              </ul>
             </div>
+          </article>
 
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">FEB 2021 — MAR 2022</div>
+            <div class="timeline-card glass">
+              <div class="role-top">
+                <div>
+                  <h3>Senior Engineer, Core Network</h3>
+                  <p class="company">Startrek Telecom Ltd.</p>
+                </div>
+              </div>
+              <ul>
+                <li>Core, distribution and access network configuration, integration and maintenance.</li>
+                <li>IP transit and backbone support, monitoring and troubleshooting.</li>
+                <li>Routing and switching performance monitoring and health checks.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">JUN 2018 — DEC 2020</div>
+            <div class="timeline-card glass">
+              <div class="role-top">
+                <div>
+                  <h3>Senior Engineer, NOC (2nd Level)</h3>
+                  <p class="company">Earth Telecommunication</p>
+                </div>
+              </div>
+              <ul>
+                <li>Operations and maintenance of Juniper MX Series routers.</li>
+                <li>Backbone troubleshooting and manual traffic rerouting on demand.</li>
+                <li>Worked with Juniper, MikroTik, Huawei, Brocade, Cisco, Quanta, GCOM and BDCOM platforms.</li>
+                <li>Deployed CWDM/DWDM devices and provided remote technical support.</li>
+                <li>Monitored networks using Cacti, Weathermap, SolarWinds and Nagios.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-dot"></div>
+            <div class="timeline-date">JAN 2018 — MAY 2018</div>
+            <div class="timeline-card glass">
+              <div class="role-top">
+                <div>
+                  <h3>NOC Engineer</h3>
+                  <p class="company">Infolink</p>
+                </div>
+              </div>
+              <ul>
+                <li>Configured and maintained MikroTik routers and multi-vendor switching environments.</li>
+                <li>Worked with Cisco, GCOM and BDCOM switches and BDCOM/GCOM OLTs.</li>
+                <li>Monitored network and backbone performance and delivered remote troubleshooting support.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">03 / TOOLKIT</span>
+          <h2>Technical <span>Skills</span></h2>
+          <p>Core technologies and operational capabilities from my professional experience.</p>
         </div>
 
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     PROJECTS
-========================================================= -->
-
-<section id="projects">
-
-    <div class="container">
-
-        <div class="section-header reveal">
-
-            <div class="section-label">
-                04 / Projects & Labs
+        <div class="skills-grid">
+          <div class="skill-card glass reveal">
+            <div class="skill-head"><span>01</span><h3>Routing &amp; Traffic Engineering</h3></div>
+            <div class="tags">
+              <span>BGP</span><span>BGP Peering</span><span>Route Policy</span><span>Traffic Engineering</span><span>OSPF</span><span>Static Routing</span>
             </div>
+          </div>
 
-            <h2 class="section-title">
-                Network Engineering Projects
-            </h2>
+          <div class="skill-card glass reveal">
+            <div class="skill-head"><span>02</span><h3>Switching &amp; Overlay</h3></div>
+            <div class="tags">
+              <span>VLAN</span><span>Q-in-Q</span><span>VXLAN</span><span>EVPN</span><span>Multi-vendor Switching</span>
+            </div>
+          </div>
 
-            <p class="section-description">
+          <div class="skill-card glass reveal">
+            <div class="skill-head"><span>03</span><h3>VPN &amp; Network Services</h3></div>
+            <div class="tags">
+              <span>PPTP</span><span>IPIP</span><span>GRE</span><span>IPSec</span><span>MPLS</span><span>IP Transit</span>
+            </div>
+          </div>
 
-                Practical networking projects, labs and
-                technical experiments.
+          <div class="skill-card glass reveal">
+            <div class="skill-head"><span>04</span><h3>Platforms &amp; Vendors</h3></div>
+            <div class="tags">
+              <span>Juniper MX</span><span>Junos</span><span>MikroTik</span><span>Cisco</span><span>Huawei</span><span>Brocade</span><span>Quanta</span><span>GCOM</span><span>BDCOM</span>
+            </div>
+          </div>
 
-            </p>
+          <div class="skill-card glass reveal">
+            <div class="skill-head"><span>05</span><h3>Monitoring &amp; Operations</h3></div>
+            <div class="tags">
+              <span>Cacti</span><span>Weathermap</span><span>SolarWinds</span><span>Nagios</span><span>Backbone Monitoring</span><span>Health Checks</span>
+            </div>
+          </div>
 
+          <div class="skill-card glass reveal">
+            <div class="skill-head"><span>06</span><h3>Infrastructure</h3></div>
+            <div class="tags">
+              <span>ISP Backbone</span><span>IIG Network</span><span>IPLC</span><span>ITC</span><span>CWDM</span><span>DWDM</span><span>Capacity Planning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section" id="certifications">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">04 / CREDENTIALS</span>
+          <h2>Certifi<span>cations</span></h2>
+          <p>Professional certifications across networking, service provider routing, security and systems.</p>
         </div>
 
-
-        <div class="projects-grid">
-
-
-            <!-- PROJECT 01 -->
-
-            <div class="project-card reveal">
-
-                <div class="project-top">
-
-                    <div class="project-number">
-                        PROJECT_01
-                    </div>
-
-                    <h3>
-                        BGP Traffic Engineering
-                    </h3>
-
-                </div>
-
-                <div class="project-body">
-
-                    <p>
-
-                        Designed routing policies to control
-                        inbound and outbound traffic using
-                        Local Preference, MED and AS Path
-                        manipulation.
-
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>BGP</span>
-                        <span>Local Preference</span>
-                        <span>MED</span>
-                        <span>AS Path</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- PROJECT 02 -->
-
-            <div class="project-card reveal">
-
-                <div class="project-top">
-
-                    <div class="project-number">
-                        PROJECT_02
-                    </div>
-
-                    <h3>
-                        MPLS L3VPN Lab
-                    </h3>
-
-                </div>
-
-                <div class="project-body">
-
-                    <p>
-
-                        Built an MPLS-based provider network
-                        demonstrating PE-CE routing,
-                        VPN route separation and
-                        provider backbone connectivity.
-
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>MPLS</span>
-                        <span>L3VPN</span>
-                        <span>OSPF</span>
-                        <span>MP-BGP</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- PROJECT 03 -->
-
-            <div class="project-card reveal">
-
-                <div class="project-top">
-
-                    <div class="project-number">
-                        PROJECT_03
-                    </div>
-
-                    <h3>
-                        EVPN / VXLAN Lab
-                    </h3>
-
-                </div>
-
-                <div class="project-body">
-
-                    <p>
-
-                        Explored modern data-center networking
-                        using BGP EVPN as the control plane
-                        and VXLAN as the data-plane overlay.
-
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>EVPN</span>
-                        <span>VXLAN</span>
-                        <span>BGP</span>
-                        <span>Junos</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- PROJECT 04 -->
-
-            <div class="project-card reveal">
-
-                <div class="project-top">
-
-                    <div class="project-number">
-                        PROJECT_04
-                    </div>
-
-                    <h3>
-                        Network Monitoring
-                    </h3>
-
-                </div>
-
-                <div class="project-body">
-
-                    <p>
-
-                        Network performance monitoring and
-                        troubleshooting using latency,
-                        packet-loss and bandwidth metrics.
-
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>PRTG</span>
-                        <span>SmokePing</span>
-                        <span>Monitoring</span>
-                        <span>Latency</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- PROJECT 05 -->
-
-            <div class="project-card reveal">
-
-                <div class="project-top">
-
-                    <div class="project-number">
-                        PROJECT_05
-                    </div>
-
-                    <h3>
-                        Linux System Administration
-                    </h3>
-
-                </div>
-
-                <div class="project-body">
-
-                    <p>
-
-                        Hands-on Linux administration covering
-                        storage, networking, services,
-                        automation and system management.
-
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>RHEL</span>
-                        <span>LVM</span>
-                        <span>NFS</span>
-                        <span>AutoFS</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- PROJECT 06 -->
-
-            <div class="project-card reveal">
-
-                <div class="project-top">
-
-                    <div class="project-number">
-                        PROJECT_06
-                    </div>
-
-                    <h3>
-                        ISP Core Troubleshooting
-                    </h3>
-
-                </div>
-
-                <div class="project-body">
-
-                    <p>
-
-                        Real-world troubleshooting involving
-                        routing, CDN traffic, packet loss,
-                        latency, peering and service availability.
-
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>ISP</span>
-                        <span>BGP</span>
-                        <span>CDN</span>
-                        <span>Peering</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     CERTIFICATIONS
-========================================================= -->
-
-<section id="certifications">
-
-    <div class="container">
-
-        <div class="section-header reveal">
-
-            <div class="section-label">
-                05 / Certifications
-            </div>
-
-            <h2 class="section-title">
-                Certifications & Learning
-            </h2>
-
-        </div>
-
-
-        <div class="certification">
-
-
-            <div class="certificate-badge reveal">
-
-                <div class="certificate-icon">
-                    🏆
-                </div>
-
-                <h3>
-                    RHCSA
-                </h3>
-
-                <p>
-                    Red Hat Certified System Administrator
-                </p>
-
-            </div>
-
-
-            <div class="certificate-content reveal">
-
-                <h3>
-                    Red Hat Certified System Administrator
-                </h3>
-
-                <p>
-
-                    Certified in Red Hat Enterprise Linux
-                    system administration, including
-                    user management, storage, networking,
-                    services, security and system operations.
-
-                </p>
-
-                <div class="tech-wrapper">
-
-                    <span class="tech-tag">RHEL</span>
-                    <span class="tech-tag">Linux</span>
-                    <span class="tech-tag">LVM</span>
-                    <span class="tech-tag">NFS</span>
-                    <span class="tech-tag">Systemd</span>
-                    <span class="tech-tag">Cron</span>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     CONTACT
-========================================================= -->
-
-<section id="contact">
-
-    <div class="container">
-
-        <div class="contact-box reveal">
-
-            <div class="section-label">
-                06 / Contact
-            </div>
-
-            <h2>
-                Let's Connect.
-            </h2>
-
-            <p>
-
-                Interested in networking, infrastructure,
-                ISP operations or technical collaboration?
-                Feel free to connect with me.
-
-            </p>
-
-
-            <div class="contact-links">
-
-                <!-- Replace these with your actual profiles -->
-
-                <a
-                    href="https://github.com/ikazirashed"
-                    target="_blank"
-                    class="btn btn-outline"
-                >
-                    GitHub
-                </a>
-
-
-                <a
-                    href="#"
-                    class="btn btn-outline"
-                    target="_blank"
-                >
-                    LinkedIn
-                </a>
-
-
-                <a
-                    href="mailto:your-email@example.com"
-                    class="btn btn-primary"
-                >
-                    Email Me
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-
-<!-- =========================================================
-     FOOTER
-========================================================= -->
-
-<footer>
-
-    <div class="container">
-
-        <div class="footer-content">
-
+        <div class="cert-grid">
+          <article class="cert-card glass reveal featured-cert">
+            <div class="cert-badge">RH</div>
             <div>
-                © <span id="year"></span>
-                Kazi Rashed. All rights reserved.
+              <span class="cert-provider">RED HAT</span>
+              <h3>RHCSA</h3>
+              <p>Red Hat Certified System Administrator</p>
             </div>
+            <span class="cert-status">CERTIFIED</span>
+          </article>
 
-            <div>
-                Built with
-                <span class="footer-highlight">
-                    HTML
-                </span>
-                &
-                <span class="footer-highlight">
-                    CSS
-                </span>
-                • Core Network Engineer
-            </div>
+          <article class="cert-card glass reveal">
+            <div class="cert-badge">CC</div>
+            <div><span class="cert-provider">CISCO</span><h3>CCNA</h3><p>Cisco Certified Network Associate</p></div>
+            <span class="cert-status">CERTIFIED</span>
+          </article>
 
+          <article class="cert-card glass reveal">
+            <div class="cert-badge">CO</div>
+            <div><span class="cert-provider">CISCO</span><h3>CCCA</h3><p>Cisco Certified CyberOps Associate</p></div>
+            <span class="cert-status">CERTIFIED</span>
+          </article>
+
+          <article class="cert-card glass reveal featured-cert">
+            <div class="cert-badge">SP</div>
+            <div><span class="cert-provider">JUNIPER</span><h3>JNCIP-SP</h3><p>Service Provider Routing &amp; Switching</p></div>
+            <span class="cert-status">CERTIFIED</span>
+          </article>
+
+          <article class="cert-card glass reveal">
+            <div class="cert-badge">SP</div>
+            <div><span class="cert-provider">JUNIPER</span><h3>JNCIS-SP</h3><p>Service Provider Routing &amp; Switching</p></div>
+            <span class="cert-status">CERTIFIED</span>
+          </article>
+
+          <article class="cert-card glass reveal">
+            <div class="cert-badge">J3</div>
+            <div><span class="cert-provider">JUNIPER</span><h3>JNCIA ×3</h3><p>Junos · Security · Cloud</p></div>
+            <span class="cert-status">CERTIFIED</span>
+          </article>
+
+          <article class="cert-card glass reveal">
+            <div class="cert-badge">MT</div>
+            <div><span class="cert-provider">MIKROTIK</span><h3>MTCNA</h3><p>MikroTik Certified Network Associate</p></div>
+            <span class="cert-status">CERTIFIED</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section section-alt" id="education">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">05 / ACADEMICS</span>
+          <h2>Educa<span>tion</span></h2>
+          <p>Academic foundation supporting a career in networking and information systems.</p>
         </div>
 
+        <div class="education-grid">
+          <article class="education-card glass reveal">
+            <span class="edu-year">2022 — 2023</span>
+            <h3>M.Sc. in Information Systems</h3>
+            <p>Kobe Institute of Computing</p>
+            <span class="edu-icon">MS</span>
+          </article>
+
+          <article class="education-card glass reveal">
+            <span class="edu-year">2014 — 2017</span>
+            <h3>B.Sc. in Computer Science &amp; Engineering</h3>
+            <p>Stamford University Bangladesh</p>
+            <span class="edu-icon">CS</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS / PROFESSIONAL FOCUS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">06 / PROFESSIONAL FOCUS</span>
+          <h2>Core Network <span>Work</span></h2>
+          <p>Professional areas drawn directly from my network engineering responsibilities.</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card glass reveal">
+            <div class="project-number">01</div>
+            <div class="project-tech">ISP / IIG</div>
+            <h3>Core IP Backbone</h3>
+            <p>Planning, designing, maintaining and integrating Layer 2 and Core IP backbone environments with Juniper MX Series.</p>
+            <div class="project-tags"><span>Juniper MX</span><span>IP Routing</span><span>Backbone</span></div>
+          </article>
+
+          <article class="project-card glass reveal">
+            <div class="project-number">02</div>
+            <div class="project-tech">BGP / TE</div>
+            <h3>Traffic Engineering &amp; Preferred Routing</h3>
+            <p>Upstream management, route policy, traffic shaping, load balancing, preferred routing and network optimization.</p>
+            <div class="project-tags"><span>BGP</span><span>Policy</span><span>Optimization</span></div>
+          </article>
+
+          <article class="project-card glass reveal">
+            <div class="project-number">03</div>
+            <div class="project-tech">IPLC / ITC</div>
+            <h3>International Connectivity</h3>
+            <p>IPLC and ITC circuit planning and implementation with coordination across connectivity providers.</p>
+            <div class="project-tags"><span>IPLC</span><span>ITC</span><span>Provider Coordination</span></div>
+          </article>
+
+          <article class="project-card glass reveal">
+            <div class="project-number">04</div>
+            <div class="project-tech">NOC / L2</div>
+            <h3>Backbone Operations &amp; Troubleshooting</h3>
+            <p>Backbone troubleshooting, manual traffic rerouting, network health checks and remote technical support across multi-vendor infrastructure.</p>
+            <div class="project-tags"><span>Juniper</span><span>MikroTik</span><span>NOC</span></div>
+          </article>
+
+          <article class="project-card glass reveal">
+            <div class="project-number">05</div>
+            <div class="project-tech">OPTICAL</div>
+            <h3>CWDM / DWDM Infrastructure</h3>
+            <p>Deployment and operational support of CWDM/DWDM devices within transport and backbone environments.</p>
+            <div class="project-tags"><span>CWDM</span><span>DWDM</span><span>Transport</span></div>
+          </article>
+
+          <article class="project-card glass reveal">
+            <div class="project-number">06</div>
+            <div class="project-tech">MONITORING</div>
+            <h3>Network Visibility</h3>
+            <p>Monitoring and performance visibility using Cacti, Weathermap, SolarWinds and Nagios to identify network issues early.</p>
+            <div class="project-tags"><span>Cacti</span><span>SolarWinds</span><span>Nagios</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="section-kicker">07 / CONNECT</span>
+          <h2>Let's <span>Connect</span></h2>
+          <p>Open to professional networking, technical discussions and relevant opportunities.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-copy reveal">
+            <div class="contact-terminal glass">
+              <div class="terminal-bar"><span></span><span></span><span></span><b>network@rashed:~</b></div>
+              <div class="terminal-body">
+                <p><span class="prompt">$</span> whoami</p>
+                <h3>Kazi Rashed Al Islam</h3>
+                <p><span class="prompt">$</span> role</p>
+                <h3>Deputy Manager, Core Network</h3>
+                <p><span class="prompt">$</span> focus</p>
+                <h3>BGP · OSPF · MPLS · EVPN/VXLAN</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-links reveal">
+            <a class="contact-item glass" href="mailto:iamrashed8@gmail.com">
+              <span class="contact-icon">@</span>
+              <div><small>EMAIL</small><strong>iamrashed8@gmail.com</strong></div>
+              <span>↗</span>
+            </a>
+
+            <a class="contact-item glass" href="https://www.linkedin.com/in/iamkrashed/" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon">in</span>
+              <div><small>LINKEDIN</small><strong>linkedin.com/in/iamkrashed</strong></div>
+              <span>↗</span>
+            </a>
+
+            <a class="contact-item glass" href="tel:+8801301721171">
+              <span class="contact-icon">☎</span>
+              <div><small>PHONE</small><strong>+880 1301 721171</strong></div>
+              <span>↗</span>
+            </a>
+
+            <div class="contact-item glass no-link">
+              <span class="contact-icon">⌖</span>
+              <div><small>LOCATION</small><strong>Dhaka, Bangladesh</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Kazi Rashed Al Islam. All rights reserved.</p>
+      <p>Built for the <span>core network</span>.</p>
     </div>
+  </footer>
 
-</footer>
-
-
-
-<!-- =========================================================
-     JAVASCRIPT
-========================================================= -->
-
-<script>
-
-    /* =========================================================
-       MOBILE MENU
-    ========================================================= */
-
-    const menuBtn =
-        document.getElementById("menuBtn");
-
-    const navLinks =
-        document.getElementById("navLinks");
-
-
-    menuBtn.addEventListener("click", () => {
-
-        navLinks.classList.toggle("show");
-
-    });
-
-
-    /* Close mobile menu after clicking */
-
-    document
-        .querySelectorAll(".nav-links a")
-        .forEach(link => {
-
-            link.addEventListener("click", () => {
-
-                navLinks.classList.remove("show");
-
-            });
-
-        });
-
-
-
-    /* =========================================================
-       SCROLL REVEAL
-    ========================================================= */
-
-    const observer =
-        new IntersectionObserver(
-
-            entries => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("active");
-
-                    }
-
-                });
-
-            },
-
-            {
-                threshold: 0.12
-            }
-
-        );
-
-
-    document
-        .querySelectorAll(".reveal")
-        .forEach(element => {
-
-            observer.observe(element);
-
-        });
-
-
-
-    /* =========================================================
-       CURRENT YEAR
-    ========================================================= */
-
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-
-
-
-    /* =========================================================
-       ACTIVE NAVIGATION
-    ========================================================= */
-
-    const sections =
-        document.querySelectorAll("section");
-
-    const navItems =
-        document.querySelectorAll(".nav-links a");
-
-
-    window.addEventListener("scroll", () => {
-
-        let current = "";
-
-        sections.forEach(section => {
-
-            const sectionTop =
-                section.offsetTop - 120;
-
-            if (
-                window.scrollY >= sectionTop
-            ) {
-
-                current = section.getAttribute("id");
-
-            }
-
-        });
-
-
-        navItems.forEach(link => {
-
-            link.style.color = "";
-
-            if (
-                link.getAttribute("href") ===
-                "#" + current
-            ) {
-
-                link.style.color =
-                    "var(--primary)";
-
-            }
-
-        });
-
-    });
-
-</script>
-
-
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
 </body>
 </html>
